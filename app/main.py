@@ -6,8 +6,9 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
 
 from .config import APP_SECRET, VERIFY_TOKEN
-from .db import SessionLocal, init_db, is_duplicate_message
+from .db import SessionLocal, is_duplicate_message
 from .handlers import handle_incoming_message
+from .seed import seed as seed_db
 
 app = FastAPI(title="Kit Assistant WhatsApp Bot")
 
@@ -26,7 +27,9 @@ def _verify_signature(raw_body: bytes, signature_header: str) -> bool:
 
 @app.on_event("startup")
 def on_startup():
-    init_db()
+    # Idempotent — safe to run on every boot. Also re-seeds automatically
+    # if Render's ephemeral disk wiped kit.db on a restart/redeploy.
+    seed_db()
 
 
 @app.get("/")
