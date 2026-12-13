@@ -1,6 +1,7 @@
-.env
-__pycache__/
-*.pyc
-*.db
-qr_codes/
+.DS_Store
 .idea/
+backend/.venv/
+backend/.env
+backend/*.db
+backend/qr_codes/
+**/__pycache__/

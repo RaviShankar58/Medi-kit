@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>BasicKit | First-aid kits kept stocked, in date and inspection-ready</title>
+    <meta
+      name="description"
+      content="BasicKit supplies first-aid kits to Indian schools, offices, factories, construction sites and residential societies, then keeps them stocked with scheduled refills, expiry alerts and quarterly compliance reports."
+    />
+    <meta name="theme-color" content="#f5faf8" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BasicKit" />
+    <meta property="og:locale" content="en_IN" />
+    <meta
+      property="og:title"
+      content="BasicKit | First-aid kits kept ready, compliant and stocked"
+    />
+    <meta
+      property="og:description"
+      content="One install, then scheduled refills, expiry alerts and quarterly compliance reports for Indian institutions."
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <!--
+      Reveal animations: hide [data-reveal] content only when JS, IntersectionObserver and
+      full motion are available. Runs before first paint to avoid a flash.
+    -->
+    <script>
+      try {
+        if (
+          'IntersectionObserver' in window &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          document.documentElement.classList.add('js-reveal')
+        }
+      } catch (e) {}
+    </script>
+    <!--structured-data-->
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
