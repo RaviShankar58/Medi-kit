@@ -9,9 +9,6 @@ import { kitPricing, kitsIntro, kitTiers, showIndicativePrices } from '@/data/ki
 
 import { KitCarousel } from './KitCarousel'
 import { KitTierCard } from './KitTierCard'
-// TEMPORARILY REMOVED (2026-12-13): kept, commented out, until the code is on GitHub; then delete.
-// import { ContentsListPanel } from './ContentsListPanel'
-// import { SmartQrCallout } from './SmartQrCallout'
 
 interface KitsSectionProps {
   /** Defaults to the `showIndicativePrices` content flag in src/data/kits.ts. */
@@ -50,17 +47,6 @@ export function KitsSection({ showPrices = showIndicativePrices }: KitsSectionPr
           <span>{showPrices ? kitPricing.note : kitPricing.noteWhenHidden}</span>
         </p>
       </Reveal>
-
-      {/* TEMPORARILY REMOVED (2026-12-13): kept until the code is on GitHub; then delete.
-      <div className="mt-12 grid gap-5 md:mt-16 lg:grid-cols-12 lg:gap-6">
-        <Reveal className="lg:col-span-7">
-          <ContentsListPanel />
-        </Reveal>
-        <Reveal className="lg:col-span-5" delay={80}>
-          <SmartQrCallout />
-        </Reveal>
-      </div>
-      */}
     </Section>
   )
 }

@@ -9,12 +9,5 @@ export interface SourceRef {
   year?: string
 }
 
-export interface FaqItem {
-  id: string
-  question: string
-  /** Plain text. Paragraphs separated by blank lines. */
-  answer: string
-}
-
 /** Why someone is getting in touch; drives the pre-filled email subject and body. */
 export type EnquiryIntent = 'quote' | 'partner' | 'sales' | 'investor' | 'general'

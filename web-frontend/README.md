@@ -1,6 +1,6 @@
 # BasicKit website
 
-A single-page showcase site for BasicKit: first-aid kits for Indian institutions, kept stocked, in date and inspection-ready through scheduled refills, expiry alerts and compliance reports. It speaks to buyers first, then to licensed partners, sales recruits and investors.
+A single-page showcase site for BasicKit: first-aid kits for Indian institutions, kept stocked, in date and inspection-ready through scheduled refills, expiry alerts and compliance reports. It speaks to buyers: the problem, how refills work, the kits and the team behind them.
 
 The site is **frontend only**. There is no backend, database or form storage. Every "get in touch" action opens WhatsApp, email or the phone dialler with a pre-filled message.
 
@@ -14,7 +14,7 @@ Project rules and specifications live in [`DOCs/`](DOCs/):
 
 ## Stack
 
-React 19 · TypeScript (strict) · Vite 8 · Tailwind CSS v4 · shadcn/ui on Base UI (button, sheet, tabs, accordion, badge) · lucide-react · Vitest + Testing Library · ESLint + Prettier. The site deploys as static files to Cloudflare Pages.
+React 19 · TypeScript (strict) · Vite 8 · Tailwind CSS v4 · shadcn/ui on Base UI (button, sheet, tabs) · lucide-react · Vitest + Testing Library · ESLint + Prettier. The site deploys as static files to Cloudflare Pages.
 
 There is no animation library. Motion is CSS only: transitions and keyframes, plus one shared `IntersectionObserver` for scroll reveals.
 
@@ -73,7 +73,7 @@ public/                       favicon, robots.txt, _headers (Cloudflare Pages)
 
 ## Editing content
 
-Copy, kit tiers, FAQs and contact details are typed data in `src/data/*.ts` and `src/config/site.ts`. Every statistic or legal claim must carry a `SourceRef`, which renders as a visible "Source:" line.
+Copy, kits, statistics and contact details are typed data in `src/data/*.ts` and `src/config/site.ts`. Every statistic or legal claim must carry a `SourceRef`, which renders as a visible "Source:" line.
 
 **Before launch, replace these placeholders:**
 

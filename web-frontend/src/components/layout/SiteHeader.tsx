@@ -12,8 +12,6 @@ import { cn } from '@/lib/utils'
 import { MobileNav } from './MobileNav'
 
 const spyIds = [sectionIds.hero, ...primaryNav.map((item) => item.id)]
-// TEMPORARILY REMOVED (2026-12-13): kept, commented out, until the code is on GitHub; then delete.
-// const spyIds = [sectionIds.hero, ...primaryNav.map((item) => item.id), sectionIds.contact]
 
 export function SiteHeader() {
   const scrolled = useScrolled(12)

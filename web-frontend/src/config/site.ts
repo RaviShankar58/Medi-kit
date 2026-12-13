@@ -33,15 +33,7 @@ export const sectionIds = {
   problem: 'problem',
   howItWorks: 'how-it-works',
   kits: 'kits',
-  services: 'services',
-  industries: 'industries',
-  platform: 'platform',
-  market: 'investors',
-  businessModel: 'business-model',
   team: 'team',
-  workWithUs: 'work-with-us',
-  faq: 'faq',
-  contact: 'contact',
 } as const
 
 export type SectionId = (typeof sectionIds)[keyof typeof sectionIds]
@@ -56,9 +48,4 @@ export const primaryNav: readonly NavItem[] = [
   { id: sectionIds.howItWorks, label: 'How it works' },
   { id: sectionIds.kits, label: 'Kits' },
   { id: sectionIds.team, label: 'Who we are' },
-  // TEMPORARILY REMOVED (2026-12-13): kept, commented out, until the code is on GitHub; then delete.
-  // { id: sectionIds.industries, label: 'Industries' },
-  // { id: sectionIds.platform, label: 'Platform' },
-  // { id: sectionIds.market, label: 'Investors' },
-  // { id: sectionIds.workWithUs, label: 'Work with us' },
 ]

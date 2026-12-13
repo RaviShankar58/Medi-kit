@@ -87,21 +87,6 @@ export function WhatsAppDemo({ content, className }: WhatsAppDemoProps) {
                   contactStatus={content.contactStatus}
                   animate={animate}
                 />
-                {/* TEMPORARILY REMOVED (2026-12-13): kept until the code is on GitHub; then delete.
-                    Needs FloatingChip.tsx uncommented, and FileCheck (lucide-react) and
-                    WhatsAppIcon imported.
-                <FloatingChip
-                  icon={<WhatsAppIcon />}
-                  title="Refill requested via WhatsApp"
-                  className="top-[16%] right-[calc(100%-1.75rem)] hidden w-max max-w-[13rem] motion-safe:animate-float sm:flex lg:hidden xl:flex"
-                />
-                <FloatingChip
-                  icon={<FileCheck />}
-                  title="Compliance report Q3 ready"
-                  detail="Checks, refills and expiry dates"
-                  className="bottom-[14%] left-[calc(100%-3.25rem)] hidden w-max max-w-[12.5rem] sm:flex lg:hidden xl:flex 2xl:left-[calc(100%-1.75rem)]"
-                />
-                */}
               </div>
 
               <DemoSteps stages={flow.stages} current={stageIndex} onSelect={goToStage} />

@@ -58,10 +58,4 @@ describe('KitsSection', () => {
     expect(screen.getAllByText('Refill plan: 3–4 visits a year')).toHaveLength(kitTiers.length)
     expect(screen.queryByText(/most popular/i)).not.toBeInTheDocument()
   })
-
-  it('no longer shows the contents list or the Smart QR callout', () => {
-    render(<KitsSection />)
-    expect(screen.queryByText(/Annexure I/)).not.toBeInTheDocument()
-    expect(screen.queryByRole('heading', { name: 'Smart QR Kit' })).not.toBeInTheDocument()
-  })
 })

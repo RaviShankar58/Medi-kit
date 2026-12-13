@@ -12,10 +12,6 @@ const footerLinks = [
       { label: 'Why it matters', href: `#${sectionIds.problem}` },
       { label: 'How refills work', href: `#${sectionIds.howItWorks}` },
       { label: 'Kits', href: `#${sectionIds.kits}` },
-      // TEMPORARILY REMOVED (2026-12-13): kept, commented out, until the code is on GitHub; then delete.
-      // { label: 'Services', href: `#${sectionIds.services}` },
-      // { label: 'Industries', href: `#${sectionIds.industries}` },
-      // { label: 'Smart QR platform', href: `#${sectionIds.platform}` },
     ],
   },
   {
