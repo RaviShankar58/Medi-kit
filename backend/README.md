@@ -1,5 +1,10 @@
 # Kit Assistant — WhatsApp First Aid Kit Bot (MVP)
 
+> This is the `backend/` folder of the BasicKit repo. The marketing website
+> lives in [`../web-frontend/`](../web-frontend/); see the
+> [root README](../README.md) for how the two fit together. Run every command
+> below from inside `backend/`.
+
 A WhatsApp chatbot test of the first-aid kit management flow: scan a kit's QR
 code, browse it as a menu, open item details, mark items used, and request
 refills — all via WhatsApp's native list and button messages.
@@ -42,7 +47,7 @@ as a plain WhatsApp message to your test number.
 
 ## 2. Configure environment variables
 
-Copy `.env.example` to `.env` and fill in:
+Copy `backend/.env.example` to `backend/.env` and fill in:
 
 ```
 WHATSAPP_TOKEN=<access token from step 1>
@@ -51,23 +56,32 @@ VERIFY_TOKEN=<any string you choose>
 WHATSAPP_DISPLAY_NUMBER=<the test number, digits only, with country code>
 ```
 
-## 3. Install and seed locally
+## 3. Install and run locally
 
 ```
+cd backend
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python -m app.seed
+uvicorn app.main:app --reload
 ```
 
-This creates `kit.db` (SQLite) with one sample household kit (code
-`HOME01`, 4 items) and saves a QR image to `qr_codes/HOME01.png`.
+On startup the app seeds `kit.db` (SQLite) with one sample household kit
+(code `HOME01`, 4 items) and saves a QR image to `qr_codes/HOME01.png`. The
+seed is idempotent, so restarting doesn't duplicate anything. You can also
+run it on its own with `python -m app.seed`.
+
+To let Meta reach your local server, expose it with a tunnel (e.g.
+`ngrok http 8000`) and use that URL in step 5.
 
 ## 4. Deploy to Render (free tier)
 
-1. Push this project to a GitHub repo.
-2. On [render.com](https://render.com), create a **New Web Service** from
-   that repo.
+1. On [render.com](https://render.com), create a **New Web Service** from
+   this GitHub repo.
+2. Root directory: `backend` (the repo also holds the website, so Render
+   must build from this folder).
 3. Build command: `pip install -r requirements.txt`
 4. Start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+   (the same command is in the `Procfile`).
 5. Add the same environment variables from `.env` in the Render dashboard.
 6. Deploy. Note the resulting URL, e.g. `https://kit-assistant.onrender.com`.
 
@@ -77,9 +91,10 @@ fine for a test/demo; if this becomes a real product, move to Postgres
 (swap `DATABASE_URL`, the SQLAlchemy models don't need to change) or a
 paid Render disk before relying on persisted data.
 
-After deploying, re-run the seed step against the live app once (e.g. via a
-Render shell / one-off job), since the local `kit.db` doesn't travel with
-the deploy.
+You don't need to seed the live app by hand: it seeds the sample kit on
+every startup, so the demo kit comes back after Render wipes the disk.
+Anything else stored in `kit.db` (usage logs, refill requests) is still
+lost.
 
 ## 5. Point the Meta webhook at your deployment
 
@@ -107,6 +122,8 @@ History" shows recent activity.
 
 ## Project structure
 
+Paths are relative to `backend/`.
+
 ```
 app/
   config.py          env vars
@@ -117,6 +134,9 @@ app/
   seed.py             sample data + QR generator
 qr_codes/             generated QR images (gitignored)
 kit.db                SQLite database (gitignored)
+requirements.txt      Python dependencies
+Procfile              start command for Render / Heroku-style hosts
+.env.example          template for .env (gitignored)
 ```
 
 ## Security

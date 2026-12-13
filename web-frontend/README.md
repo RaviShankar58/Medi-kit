@@ -2,7 +2,9 @@
 
 A single-page showcase site for BasicKit: first-aid kits for Indian institutions, kept stocked, in date and inspection-ready through scheduled refills, expiry alerts and compliance reports. It speaks to buyers: the problem, how refills work, the kits and the team behind them.
 
-The site is **frontend only**. There is no backend, database or form storage. Every "get in touch" action opens WhatsApp, email or the phone dialler with a pre-filled message.
+This is the `web-frontend/` folder of the BasicKit repo. The WhatsApp bot (Kit Assistant) lives in [`../backend/`](../backend/); see the [root README](../README.md) for how the two fit together.
+
+The site is **frontend only**. It has no server, database or form storage, and it makes no calls to the backend. Every "get in touch" action opens WhatsApp, email or the phone dialler with a pre-filled message. The WhatsApp chat goes to the bot's number with `KIT-HOME01` pre-filled, which starts the bot's demo kit flow.
 
 Project rules and specifications live in [`DOCs/`](DOCs/):
 
@@ -19,6 +21,8 @@ React 19 · TypeScript (strict) · Vite 8 · Tailwind CSS v4 · shadcn/ui on Bas
 There is no animation library. Motion is CSS only: transitions and keyframes, plus one shared `IntersectionObserver` for scroll reveals.
 
 ## Scripts
+
+Run these from `web-frontend/`.
 
 | Command                           | What it does                                                          |
 | --------------------------------- | --------------------------------------------------------------------- |
@@ -86,11 +90,12 @@ Copy, kits, statistics and contact details are typed data in `src/data/*.ts` and
 
 | Setting           | Value                |
 | ----------------- | -------------------- |
+| Root directory    | `web-frontend`       |
 | Build command     | `npm run build`      |
 | Output directory  | `dist`               |
 | Production branch | `main`               |
 | Node version      | from `.node-version` |
 
-GitHub Actions (`.github/workflows/ci.yml`) runs lint, the format check, type-check, tests and the build on every pull request and every push to `main`. Cloudflare Pages Git integration handles preview and production deploys.
+GitHub Actions (`.github/workflows/ci.yml` at the repository root, running in `web-frontend/`) runs lint, the format check, type-check, tests and the build on every pull request and every push to `main`. Cloudflare Pages Git integration handles preview and production deploys.
 
 Security and cache headers are in `public/_headers`; check them on the deployed site. A Content Security Policy is not set yet; add one once the third-party origins (analytics, maps) are decided.
